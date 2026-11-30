@@ -535,6 +535,44 @@ input[type="search"].search-box::-webkit-search-decoration {
     background: var(--hover-green);
 }
 
+/* Staff forms */
+.staff-content {
+    max-width: 720px;
+    margin: var(--space-6) auto;
+}
+
+.staff-banner {
+    padding: clamp(20px, 4vw, 32px);
+    background: var(--primary-green);
+    color: var(--white);
+    border-radius: var(--radius-banner);
+}
+
+.staff-banner h1 {
+    margin: 0;
+    font-size: clamp(28px, 5vw, 40px);
+}
+
+.staff-content form {
+    margin: var(--space-5) 0;
+    padding: clamp(16px, 4vw, 24px);
+    border-radius: var(--radius-card);
+}
+
+.staff-content input:not([type="hidden"]) {
+    min-height: 48px;
+    padding: var(--space-3) var(--space-4);
+    border-color: var(--card-border);
+    border-radius: var(--radius-control);
+    color: var(--primary-green);
+}
+
+.staff-content button[type="submit"] {
+    min-height: 42px;
+    border-radius: var(--radius-small);
+    font-weight: 600;
+}
+
 .error {
     color: var(--error-red);
     font-weight: 600;

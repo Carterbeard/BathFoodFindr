@@ -8,33 +8,34 @@
           href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-    <nav>
-        <a href="{{ url_for('home') }}">Home</a>
-    </nav>
+    {% include "_site_header.html" %}
+    <main class="staff-content">
+        <section class="staff-banner">
+            <h1>Choose a food</h1>
+        </section>
 
-    <h1>Choose a food</h1>
+        <form action="{{ url_for('review_item') }}" method="get">
+                <label for="food-search">Food name</label>
+                <input
+                    id="food-search"
+                    name="food_choice"
+                    list="food-options"
+                    placeholder="Start typing a food name"
+                    value="{{ food_choice|default('') }}"
+                    required>
 
-    <form action="{{ url_for('review_item') }}" method="get">
-        <label for="food-search">Food name</label>
-        <input
-            id="food-search"
-            name="food_choice"
-            list="food-options"
-            placeholder="Start typing a food name"
-            value="{{ food_choice|default('') }}"
-            required>
+                {% if error %}
+                <p class="error" role="alert">{{ error }}</p>
+                {% endif %}
 
-        {% if error %}
-        <p class="error" role="alert">{{ error }}</p>
-        {% endif %}
+                <datalist id="food-options">
+                    {% for food in foods %}
+                        <option value="{{ food.name }} - {{ food.outlet }}"></option>
+                    {% endfor %}
+                </datalist>
 
-        <datalist id="food-options">
-            {% for food in foods %}
-                <option value="{{ food.name }} - {{ food.outlet }}"></option>
-            {% endfor %}
-        </datalist>
-
-        <button type="submit">Review item</button>
-    </form>
+                <button type="submit">Review item</button>
+            </form>
+    </main>
 </body>
 </html>
