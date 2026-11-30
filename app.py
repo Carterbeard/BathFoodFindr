@@ -15,6 +15,7 @@ def home():
 
 @app.get("/listings")
 def listings():
+    # Store deadlines in the same UTC format so SQLite can compare them as strings.
     now = datetime.now(timezone.utc).isoformat(timespec="seconds")
 
     with closing(sqlite3.connect(DB_PATH)) as db:
@@ -60,7 +61,7 @@ def review_item():
 
     with closing(sqlite3.connect(DB_PATH)) as db:
         db.row_factory = sqlite3.Row
-
+        # Match the "name - outlet" format submitted by the staff catalogue picker.
         food = db.execute(
             """
             SELECT id, name, outlet, allergens
@@ -90,6 +91,7 @@ def review_item():
 def publish_offer():
     try:
         food_id = int(request.form["food_item_id"])
+        # Parse pounds as a decimal and store whole pence to avoid floating-point rounding
         price = Decimal(request.form["price"])
 
         if not price.is_finite() or price.as_tuple().exponent < -2:
@@ -126,6 +128,7 @@ def publish_offer():
         ), 400
 
     with closing(sqlite3.connect(DB_PATH)) as db:
+        # Enable foreign-key checks on this connection so offers must reference a catalogue item.
         db.execute("PRAGMA foreign_keys = ON")
         try:
             db.execute(
